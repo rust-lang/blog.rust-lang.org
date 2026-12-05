@@ -26,7 +26,7 @@ On October 2, the Leadership Council met to elect two new Project Directors for 
 
 They will join David Wood, Jack Huey and Niko Matsakis to make up the five members of the Rust Foundation Board of Directors who represent the Rust Project. You can learn more about the new Project Directors in the Rust Foundation's [announcement][rf-pd-announcement].
 
-We would also like to thank the outgoing going Project Directors for their contributions and service:
+We would also like to thank the outgoing Project Directors for their contributions and service:
 
 - [Carol Nichols](https://github.com/carols10cents)
 - [Ryan Levick](https://github.com/rylev)
