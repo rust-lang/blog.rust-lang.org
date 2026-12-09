@@ -27,7 +27,7 @@ helping us make Rust even better. <3
 
 ["Rust 2018"]: https://blog.rust-lang.org/2018/07/27/what-is-rust-2018.html
 [testing Rust 2018 for a while already]: https://internals.rust-lang.org/t/rust-2018-release-schedule-and-extended-beta/8076
-[Edition Guide]: https://rust-lang-nursery.github.io/edition-guide/
+[Edition Guide]: https://doc.rust-lang.org/edition-guide/
 [file an issue]: https://github.com/rust-lang/rust/issues/new
 
 ## Setup: install Rust beta
