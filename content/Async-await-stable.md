@@ -67,7 +67,7 @@ new syntax:
 [nom]: https://rust-lang.github.io/compiler-team/working-groups/async-await/#nominating-issues
 [tokio-sched]: https://tokio.rs/blog/2019-10-scheduler/
 [as-releases]: https://github.com/async-rs/async-std/releases
-[0.3.0-alpha]: https://rust-lang-nursery.github.io/futures-rs/blog/2018/07/19/futures-0.3.0-alpha.1.html
+[0.3.0-alpha]: https://rust-lang.github.io/futures-rs/blog/2018/07/19/futures-0.3.0-alpha.1.html
 [hyper]: https://hyper.rs
 [hyper#1805]: https://github.com/hyperium/hyper/issues/1805
 [async-std]: https://async.rs/
