@@ -38,9 +38,7 @@ Based on our experience with the Project Director election process this year, we
 
 ### Rust Project Budget
 
-The biggest and most important thing on our agenda for the past few weeks was determining what we will want from our 2027 *Project Budget*, which is provided to the Rust Project by the Rust Foundation. This year, we were supposed to gather a list of broad areas and initiatives that we would like to fund in 2027. This list serves as input for our Project Directors, who will champion our funding cause at a Rust Foundation board meeting where the board will determine the final budget amount that we will receive. Only then will the Leadership Council decide on how exactly to split our budget into individual allocations. That is where the truly difficult decisions will be made.
-
-Apart from continuing funding items from this and previous year(s), our budget ask also includes funds for the Rust Funding team, to provide funding for Rust Project [Maintainers in Residence][mir] (MiRs). We also put out a call for funding ideas amongst Project members, and got some new proposals for what we could fund. We gathered all the proposals that we received, and put them into a single consolidated ask, which can be found in [#374][lc-374]. Below you can find a short description of each funding proposal that is included in our combined ask. More details can be found in the linked issues.
+The biggest and most important thing on our agenda for the past few weeks was determining what we will want from our 2027 *Project Budget*, which is provided to the Rust Project by the Rust Foundation. This year, we were supposed to gather a list of broad areas and initiatives that we would like to fund in 2027. Apart from continuing funding items from this and previous year(s), our budget ask also includes funds for the Rust Funding team, to provide funding for Rust Project [Maintainers in Residence][mir] (MiRs). We also put out a call for funding ideas amongst Project members, and got some new proposals for what we could fund. We gathered all the proposals that we received, and put them into a single consolidated ask, which can be found in [#374][lc-374]. Below you can find a short description of each funding proposal that is included in our combined ask. More details can be found in the linked issues.
 
 - **[Extend contracts for the current MiRs][lc-362]** ($190k): extend the contracts for our seven current Maintainers in Residence up until the end of 2027, in case we do not receive enough donations to the Rust Foundation Maintainers Fund.
 - **[Hire additional MiRs][lc-364]** ($250k - $500k): hire 2-4 additional MiRs to improve the maintenance status and health of several Rust teams.
@@ -58,9 +56,9 @@ Apart from continuing funding items from this and previous year(s), our budget a
 - **[Zulip features][lc-359]** ($10k): fund development of two specific features that would be quite beneficial for security and improved moderation experience in our Rust Zulip instance.
 - **[More powerful Mac instances on our CI][lc-369]** ($10k or an in-kind donation): provide more powerful Mac instances for the `rust-lang/rust` CI, so that we could better optimize the macOS Rust toolchain (e.g. with Profile-guided Optimization) and thus distribute a faster compiler on this platform. Note that we would prefer to receive an in-kind donation (e.g. CI or cloud credits) for this, rather than paying it in cash.
 
-In total, the ask is for approx. $1M (lower bound) to $1.5M (upper bound).
+In total, the ask was for approx. $1M (lower bound) to $1.5M (upper bound).
 
-Some of those asks are quite broad, or even slightly overlapping. As already stated above, the final split into specific allocations will be done by the Leadership Council only after we learn the final budget amount from the Rust Foundation.
+This list served as input for our Project Directors, who championed our funding cause at a Rust Foundation board meeting where it was determined the final budget amount that we will receive. Based on the outcome of that meeting, the Council will operate with approximately $1M in 2027. Now we will have to decide on how exactly to split our budget into individual allocations. That is where the truly difficult decisions will be made.
 
 [mir]: https://rust-lang.org/funding/mir.html
 [lc-349]: https://github.com/rust-lang/leadership-council/issues/349
