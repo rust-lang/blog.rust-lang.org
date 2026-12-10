@@ -56,9 +56,9 @@ The biggest and most important thing on our agenda for the past few weeks was de
 - **[Zulip features][lc-359]** ($10k): fund development of two specific features that would be quite beneficial for security and improved moderation experience in our Rust Zulip instance.
 - **[More powerful Mac instances on our CI][lc-369]** ($10k or an in-kind donation): provide more powerful Mac instances for the `rust-lang/rust` CI, so that we could better optimize the macOS Rust toolchain (e.g. with Profile-guided Optimization) and thus distribute a faster compiler on this platform. Note that we would prefer to receive an in-kind donation (e.g. CI or cloud credits) for this, rather than paying it in cash.
 
-In total, the ask was for approx. $1M (lower bound) to $1.5M (upper bound).
+In total, the ask was from approx. $600k, which would be a lower bound for "keeping the lights on", to approx. $1.5M, which would be an upper bound of the money that we could manage to spend in a year.
 
-This list served as input for our Project Directors, who championed our funding cause at a Rust Foundation board meeting where it was determined the final budget amount that we will receive. Based on the outcome of that meeting, the Council will operate with approximately $1M in 2027. Now we will have to decide on how exactly to split our budget into individual allocations. That is where the truly difficult decisions will be made.
+This list served as input for our Project Directors, who championed our funding cause at a Rust Foundation board meeting where it was determined the final budget amount that we will receive. Based on the outcome of that meeting, the Council will operate with approximately $1.3M in 2027 (though some of this will pay for spending we already committed to last year). Now we will have to decide on how exactly to split our budget into individual allocations. That is where the truly difficult decisions will be made.
 
 [mir]: https://rust-lang.org/funding/mir.html
 [lc-349]: https://github.com/rust-lang/leadership-council/issues/349
