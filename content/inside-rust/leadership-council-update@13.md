@@ -90,12 +90,15 @@ Some of those asks are quite broad, or even slightly overlapping. As already sta
 - We reviewed an RFC with a [charter][funding-team-charter-rfc] of the Funding team. The FCP vote has been started on it.
 - RustNL, which organizes the Rust All Hands gathering, [proposed][lc-340] to pre-book a set of hotel rooms to make accommodation cheaper for Rust Project members, and thus reduce the amount we pay for travel grants for the All Hands. We agreed that we will strongly recommend to Project members to use this accommodation option.
 - Relatedly, we discussed if we should perhaps change how we limit the usage of travel grants for Rust Project members. There is no specific proposal yet though. You can track the progress in [#357][lc-357].
+- [Jess Izen][jess-izen] submitted an [RFC][t-security-rfc] that introduces a Project-wide Security team. An FCP vote was started on the RFC, which will be ratified by Council members. 
 
 [funding-team-charter-rfc]: https://github.com/rust-lang/rfcs/pull/4029
 [lc-340]: https://github.com/rust-lang/leadership-council/issues/340
 [lc-343]: https://github.com/rust-lang/leadership-council/issues/343
 [lc-350]: https://github.com/rust-lang/leadership-council/issues/350
 [lc-357]: https://github.com/rust-lang/leadership-council/issues/357
+[jess-izen]: https://github.com/jlizen
+[t-security-rfc]: https://github.com/rust-lang/rfcs/pull/4032
 
 ## Following our work
 
