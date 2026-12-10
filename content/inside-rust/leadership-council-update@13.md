@@ -115,6 +115,6 @@ We publish minutes from all Council meetings to the [Leadership Council repo][mi
 - [October 23, 2026](https://github.com/rust-lang/leadership-council/blob/main/minutes/sync-meeting/2026-10-23.md)
 - [November 6, 2026](https://github.com/rust-lang/leadership-council/blob/main/minutes/sync-meeting/2026-11-06.md)
 - [November 20, 2026](https://github.com/rust-lang/leadership-council/blob/main/minutes/sync-meeting/2026-11-20.md)
-- [December 4, 2026](TODO)
+- [December 4, 2026](https://github.com/rust-lang/leadership-council/blob/main/minutes/sync-meeting/2026-12-04.md)
 
 [minutes]: https://github.com/rust-lang/leadership-council/tree/main/minutes
