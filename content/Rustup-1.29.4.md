@@ -1,5 +1,5 @@
 +++
-path = "2026/12/12/Rustup-1.29.4"
+path = "2026/12/17/Rustup-1.29.4"
 title = "Announcing rustup 1.29.4"
 authors = ["The Rustup Team"]
 
