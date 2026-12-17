@@ -32,8 +32,8 @@ In 1.101, Cargo supports setting the default profile via [`build.profile`] and
 [`install.profile`] in `.cargo/config.toml`. This will allow users to configure a global default.
 
 [new profile]: https://github.com/rust-lang/cargo/issues/15931
-[`build.profile`]: (https://doc.rust-lang.org/cargo/reference/config.html#buildprofile).
-[`install.profile`]: (https://doc.rust-lang.org/cargo/reference/config.html#installprofile).
+[`build.profile`]: https://doc.rust-lang.org/cargo/reference/config.html#buildprofile
+[`install.profile`]: https://doc.rust-lang.org/cargo/reference/config.html#installprofile
 
 ### Cargo profiles support trimming paths
 
