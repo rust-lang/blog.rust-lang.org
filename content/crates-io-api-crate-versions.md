@@ -16,6 +16,7 @@ team_url = "https://www.rust-lang.org/governance/teams/crates-io"
 - On **2027-02-01**, `GET /api/v1/crates/{name}` will stop returning versions, keywords and categories by default.
 - On the same day, `GET /api/v1/crates/{name}/versions` will always be paginated, with 10 versions per page by default.
 - **API clients that ignore `meta.next_page` will silently miss versions after this change.**
+- If you need the list of versions of a crate, consider using the [sparse index](https://doc.rust-lang.org/cargo/reference/registry-index.html) instead, which has no rate limits.
 - `cargo` does not use these endpoints and is unaffected.
 
 ## What is changing?
@@ -38,12 +39,14 @@ Returning only the basic metadata by default and paginating the list of versions
 
 ## How to migrate?
 
-What you need to do depends on the data that you are using:
+**If you need the versions of a crate, try the [sparse index](https://doc.rust-lang.org/cargo/reference/registry-index.html) first.** It has all versions of a crate in a single file, including their dependencies, features, checksums, yanked status, minimum supported Rust version and publish time. For example, the data for `serde` is available at <https://index.crates.io/se/rd/serde>. The index has no rate limits, and `cargo` uses it too.
+
+If you need data that is not in the index, such as download counts, licenses or crate descriptions, you can keep using the API. What you need to do depends on the data that you are using:
 
 - **Crate metadata only**, including `max_version` or `default_version`: You don't need to change your requests. If your client parses the `versions`, `keywords` or `categories` fields, make sure that it accepts `null` for them, or stop parsing them if you don't use them.
 - **Keywords or categories**: Request them explicitly, for example with `?include=keywords,categories,downloads`.
 - **Details of the default version**: Use `?include=default_version`, or request a specific version from `GET /api/v1/crates/{name}/{version}`.
-- **All versions**: Use `GET /api/v1/crates/{name}/versions?per_page=100` and keep following `meta.next_page` until it is `null`. Note that `meta.next_page` only contains the query string for the next page, not the full URL. Alternatively, the [sparse index](https://doc.rust-lang.org/cargo/reference/registry-index.html) at <https://index.crates.io> has all versions of a crate in a single file, including their dependencies and features.
+- **All versions**: If the index does not have the data you need, use `GET /api/v1/crates/{name}/versions?per_page=100` and keep following `meta.next_page` until it is `null`. Note that `meta.next_page` only contains the query string for the next page, not the full URL. Each page counts as a separate request, so please stick to the limit of 1 request per second from our [data access policy](https://crates.io/data-access).
 
 All of these options already work today, so you can migrate your API clients before the change takes effect. If you don't know which data source is best suited for you, take a look at [the crates.io data access page](https://crates.io/data-access).
 
