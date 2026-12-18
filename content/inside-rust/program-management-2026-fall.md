@@ -42,13 +42,13 @@ A lot of the Goals tooling is brittle and no longer reflecting what we're actual
 
 Nurzhan's been working on making much needed changes to the Goals repository and related tooling, like triagebot, which we use for generating the Zulip updates and reminders. These update posts now [render links and usernames better](https://github.com/rust-lang/triagebot/pull/2528).
 
-The three active members of the team (Nurzhan, lcnr and Tomáš) have been [meeting regularly (feel free to show up!)](https://rust-lang.zulipchat.com/#narrow/channel/478266-goals.2Fmeta/topic/Recurring.20meeting/with/648923629) we've started making progress on a bunch of things we wanted to address, but didn't get to. From now on, these will be handled as part of the goal, and we'll be posting regular updates on our progress in the [tracking issue](https://github.com/rust-lang/goals/issues/900).
+The three active members of the team (Nurzhan, lcnr and Tomáš) have been [meeting regularly (feel free to show up!)](https://rust-lang.zulipchat.com/#narrow/channel/478266-goals.2Fmeta/topic/Recurring.20meeting/with/648923629). We've started making progress on a bunch of things we wanted to address, but hadn't gotten around to. From now on, these will be handled as part of the goal, and we'll be posting regular updates on our progress in the [tracking issue](https://github.com/rust-lang/goals/issues/900).
 
 We're also generating the agenda based on [nominated items](https://github.com/rust-lang/goals/issues?q=state%3Aopen%20label%3AI-goals-nominated) just like the Lang, Libs and Council teams do, and that feels like being in the big league now ;-). (We've also been promoting this agenda style in other meetings, e.g., the FLS team meetings.)
 
 ### This Week in Rust (TWiR)
 
-Back at RustConf 2026, Tomáš got to talking with [llogiq](https://github.com/llogiq) about having a project goals section there. [This Week in Rust](https://this-week-in-rust.org) is a fantastic resource that the Rust community uses to see what's happening. As the goals are garnering more attention (and even funding!), it would be great to showcase what's coming up, what needs help and and what's happened.
+Back at RustConf 2026, Tomáš got to talking with [llogiq](https://github.com/llogiq) about having a project goals section there. [This Week in Rust](https://this-week-in-rust.org) is a fantastic resource that the Rust community uses to see what's happening. As the goals are garnering more attention (and even funding!), it would be great to showcase what's coming up, what needs help and what's happened.
 
 It's exciting, because while we don't have any metrics to compare this to, TWiR is probably read by far more people than the Rust Blog or Zulip.
 
@@ -78,7 +78,7 @@ Note that this is still just a draft, and it will have to go through the RFC pro
 
 ## Council meetings
 
-As a reminder, every [Project member](https://github.com/rust-lang/team/blob/main/teams/all.toml) may attend the [Leadership Council](https://rust-lang.org/governance/teams/leadership-council/) meetings. You can read more in the [Meeting observers](https://github.com/rust-lang/leadership-council/blob/c8b88563c714d74b1d895195cb1873d6f5177c6b/procedures/meeting-observers.md) document, but in short, to join, contact a council member, send a Zulip message [#council](https://rust-lang.zulipchat.com/#narrow/stream/392734-council) or emailing `council@rust-lang.org`. 
+As a reminder, every [Project member](https://github.com/rust-lang/team/blob/main/teams/all.toml) may attend the [Leadership Council](https://rust-lang.org/governance/teams/leadership-council/) meetings. You can read more in the [Meeting observers](https://github.com/rust-lang/leadership-council/blob/c8b88563c714d74b1d895195cb1873d6f5177c6b/procedures/meeting-observers.md) document, but in short, to join, contact a council member, send a Zulip message [#council](https://rust-lang.zulipchat.com/#narrow/stream/392734-council) or email `council@rust-lang.org`. 
 
 The meetings happen every other Friday at 11:30 AM New York time. This *mostly* corresponds to 16:30 UK, 17:30 Central European and 08:30 Pacific (check your timezone, as daylight savings can shift these around).
 
