@@ -4,7 +4,7 @@ title = "Program management in Fall 2026"
 authors = ["Tomáš Šedovič", "Nurzhan Saken"]
 
 [extra]
-team = "the Program team"
+team = "the Program Management team"
 team_url = "https://www.rust-lang.org/governance/teams/launching-pad#team-program"
 +++
 It's been a while since [the last update](https://blog.rust-lang.org/inside-rust/2026/08/31/program-management-2026-jul-aug/), so we're covering everything that's happened in one go!
