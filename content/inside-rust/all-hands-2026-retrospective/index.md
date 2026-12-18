@@ -4,7 +4,7 @@ title = "All Hands 2026 retrospective"
 authors = ["Nurzhan Saken"]
 
 [extra]
-team = "the Program team"
+team = "the Program Management team"
 team_url = "https://www.rust-lang.org/governance/teams/launching-pad#team-program"
 
 [taxonomies]
