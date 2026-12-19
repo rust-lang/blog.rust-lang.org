@@ -104,8 +104,17 @@ table records it. Nothing about the private source changes — only what the pub
 [dependencies]
 bevy_mmo_core = "0.1"
 bevy_mmo_terrain = "0.1"
-bevy_mmo_avatar = "0.1"
+bevy_mmo_avatar = "0.2"
+bevy_mmo_fx = "0.1"
+bevy_mmo_ui = "0.1"
+bevy_mmo_audio = "0.1"
+bevy_mmo_camera = "0.1"
+bevy_mmo_nav = "0.1"
+bevy_mmo_render = "0.1"
+bevy_mmo_net = "0.1"
 ```
+
+`bevy_mmo_avatar` is the only one past 0.1 — it gained a shader module after the first release.
 
 The crates are on [crates.io](https://crates.io/crates/bevy_mmo_terrain), and the repository —
 including the `main` branch that tracks Bevy upstream — is at
