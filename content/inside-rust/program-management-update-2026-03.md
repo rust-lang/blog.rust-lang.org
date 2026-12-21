@@ -4,7 +4,7 @@ title = "Program management update — March 2026"
 authors = ["Tomáš Šedovič and Nurzhan Saken"]
 
 [extra]
-team = "the Program team"
+team = "the Program Management team"
 team_url = "https://www.rust-lang.org/governance/teams/launching-pad#team-program"
 
 [taxonomies]
