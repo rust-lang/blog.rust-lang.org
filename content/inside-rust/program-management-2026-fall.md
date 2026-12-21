@@ -1,5 +1,5 @@
 +++
-path = "inside-rust/9999/12/31/program-management-2026-fall"
+path = "inside-rust/2026/12/21/program-management-2026-fall"
 title = "Program management in Fall 2026"
 authors = ["Tomáš Šedovič", "Nurzhan Saken"]
 
