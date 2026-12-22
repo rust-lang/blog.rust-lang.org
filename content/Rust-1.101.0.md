@@ -113,7 +113,55 @@ into problems with this new default, you can temporarily switch back via
 
 ### Stabilized APIs
 
-TODO
+- [`String::into_chars`](https://doc.rust-lang.org/stable/std/string/struct.String.html#method.into_chars)
+- [`string::IntoChars`](https://doc.rust-lang.org/stable/std/string/struct.IntoChars.html)
+- [`Vec::try_remove`](https://doc.rust-lang.org/stable/std/vec/struct.Vec.html#method.try_remove)
+- [`vec::IntoIter`](https://doc.rust-lang.org/stable/std/vec/struct.IntoIter.html) is now explicitly nameable as a type with custom allocators
+- [`vec::IntoIter::allocator`](https://doc.rust-lang.org/stable/std/vec/struct.IntoIter.html#method.allocator)
+- [`<[T]>::split_once`](https://doc.rust-lang.org/stable/std/primitive.slice.html#method.split_once)
+- [`<[T]>::rsplit_once`](https://doc.rust-lang.org/stable/std/primitive.slice.html#method.rsplit_once)
+- [`<*const T>::try_cast_aligned`](https://doc.rust-lang.org/stable/std/primitive.pointer.html#method.try_cast_aligned)
+- [`<*mut T>::try_cast_aligned`](https://doc.rust-lang.org/stable/std/primitive.pointer.html#method.try_cast_aligned-1)
+- [`NonNull::try_cast_aligned`](https://doc.rust-lang.org/stable/std/ptr/struct.NonNull.html#method.try_cast_aligned)
+- [`<*const T>::cast_slice`](https://doc.rust-lang.org/stable/std/primitive.pointer.html#method.cast_slice)
+- [`<*mut T>::cast_slice`](https://doc.rust-lang.org/stable/std/primitive.pointer.html#method.cast_slice-1)
+- [`NonNull::cast_slice`](https://doc.rust-lang.org/stable/std/ptr/struct.NonNull.html#method.cast_slice)
+- [`<uN>::funnel_shl`](https://doc.rust-lang.org/stable/std/primitive.usize.html#method.funnel_shl)
+- [`<uN>::funnel_shr`](https://doc.rust-lang.org/stable/std/primitive.usize.html#method.funnel_shr)
+- [`<uN>::unchecked_funnel_shl`](https://doc.rust-lang.org/stable/std/primitive.usize.html#method.unchecked_funnel_shl)
+- [`<uN>::unchecked_funnel_shr`](https://doc.rust-lang.org/stable/std/primitive.usize.html#method.unchecked_funnel_shr)
+- [`From<&NonZero<T>> for &T`](https://doc.rust-lang.org/stable/std/convert/trait.From.html#impl-From<%26NonZero<T>>-for-%26T)
+- [`From<[NonZero<T>; N]> for [T; N]`](https://doc.rust-lang.org/stable/std/convert/trait.From.html#impl-From%3C%5BNonZero%3CT%3E;+N%5D%3E-for-%5BT;+N%5D)
+- [`TryFrom<&T> for &NonZero<T>`](https://doc.rust-lang.org/stable/std/convert/trait.TryFrom.html#impl-TryFrom<%26i32>-for-%26NonZero<i32>)
+- [`TryFrom<&[T]> for &[NonZero<T>]`](https://doc.rust-lang.org/stable/std/convert/trait.TryFrom.html#impl-TryFrom%3C%26%5BT%5D%3E-for-%26%5BNonZero%3CT%3E%5D)
+- [`TryFrom<[T; N]> for [NonZero<T>; N]`](https://doc.rust-lang.org/stable/std/convert/trait.TryFrom.html#impl-TryFrom%3C%26%5BT%5D%3E-for-%26%5BNonZero%3CT%3E%5D)
+- [`impl Default for NumBuffer`](https://doc.rust-lang.org/stable/std/fmt/struct.NumBuffer.html#impl-Default-for-NumBuffer%3CT%3E)
+- [`ffi::c_str::Display`](https://doc.rust-lang.org/stable/std/ffi/c_str/struct.Display.html)
+- [`ffi::CStr::display`](https://doc.rust-lang.org/stable/std/ffi/struct.CStr.html#method.display)
+- [`fmt::DebugList::entry_with`](https://doc.rust-lang.org/stable/std/fmt/struct.DebugList.html#method.entry_with)
+- [`fmt::DebugMap::key_with`](https://doc.rust-lang.org/stable/std/fmt/struct.DebugMap.html#method.key_with)
+- [`fmt::DebugMap::value_with`](https://doc.rust-lang.org/stable/std/fmt/struct.DebugMap.html#method.value_with)
+- [`fmt::DebugSet::entry_with`](https://doc.rust-lang.org/stable/std/fmt/struct.DebugSet.html#method.entry_with)
+- [`fmt::DebugStruct::field_with`](https://doc.rust-lang.org/stable/std/fmt/struct.DebugStruct.html#method.field_with)
+- [`fmt::DebugTuple::field_with`](https://doc.rust-lang.org/stable/std/fmt/struct.DebugTuple.html#method.field_with)
+- [`sync::SyncView`](https://doc.rust-lang.org/stable/std/sync/struct.SyncView.html)
+- [`os::windows::process::CommandExt::inherit_handles`](https://doc.rust-lang.org/stable/std/os/windows/process/trait.CommandExt.html#tymethod.inherit_handles)
+- [`os::windows::process::ExitCodeExt`](https://doc.rust-lang.org/stable/std/os/windows/process/trait.ExitCodeExt.html)
+- [`arch::loongarch64::lsx_*`](https://doc.rust-lang.org/stable/core/arch/loongarch64/index.html?search=loongarch64%3A%3Alsx_)
+- [`arch::loongarch64::lasx_*`](https://doc.rust-lang.org/stable/core/arch/loongarch64/index.html?search=loongarch64%3A%3Alasx_)
+
+These previously stable APIs are now stable in const contexts:
+
+- [`BinaryHeap::len`](https://doc.rust-lang.org/stable/std/collections/struct.BinaryHeap.html#method.len)
+- [`BinaryHeap::is_empty`](https://doc.rust-lang.org/stable/std/collections/struct.BinaryHeap.html#method.is_empty)
+- [`BTreeMap::len`](https://doc.rust-lang.org/stable/std/collections/struct.BTreeMap.html#method.len)
+- [`BTreeMap::is_empty`](https://doc.rust-lang.org/stable/std/collections/struct.BTreeMap.html#method.is_empty)
+- [`BTreeSet::len`](https://doc.rust-lang.org/stable/std/collections/struct.BTreeSet.html#method.len)
+- [`BTreeSet::is_empty`](https://doc.rust-lang.org/stable/std/collections/struct.BTreeSet.html#method.is_empty)
+- [`LinkedList::len`](https://doc.rust-lang.org/stable/std/collections/struct.LinkedList.html#method.len)
+- [`LinkedList::is_empty`](https://doc.rust-lang.org/stable/std/collections/struct.LinkedList.html#method.is_empty)
+- [`VecDeque::len`](https://doc.rust-lang.org/stable/std/collections/struct.VecDeque.html#method.len)
+- [`VecDeque::is_empty`](https://doc.rust-lang.org/stable/std/collections/struct.VecDeque.html#method.is_empty)
 
 ### Other changes
 
