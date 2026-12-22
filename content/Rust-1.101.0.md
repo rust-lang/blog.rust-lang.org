@@ -111,28 +111,6 @@ into problems with this new default, you can temporarily switch back via
 [rust-lang/cargo#17227]: https://github.com/rust-lang/cargo/issues/17227
 [`net.git-fetch-with-cli=false`]: https://doc.rust-lang.org/stable/cargo/reference/config.html#netgit-fetch-with-cli
 
-### `Result::into_ok` and `Result::into_err`
-
-Rust 1.101 stabilizes [`Result::into_ok`] and [`Result::into_err`], allowing panic-free extraction
-of the contained value. This builds on Rust 1.100's stabilization of the never
-type (`!`) which guarantees that the other variant is statically impossible.
-
-Note that pattern matching also allows for this due to the other pattern being
-known to be unreachable.
-
-```rust
-fn only_good_news() -> Result<String, !> {
-    Ok("this is fine".into())
-}
-
-let s: String = only_good_news().into_ok();
-let Ok(s) = only_good_news(); // also works
-println!("{s}");
-```
-
-[`Result::into_ok`]: https://doc.rust-lang.org/stable/std/result/enum.Result.html#method.into_ok
-[`Result::into_err`]: https://doc.rust-lang.org/stable/std/result/enum.Result.html#method.into_err
-
 ### Stabilized APIs
 
 TODO
