@@ -111,6 +111,75 @@ into problems with this new default, you can temporarily switch back via
 [rust-lang/cargo#17227]: https://github.com/rust-lang/cargo/issues/17227
 [`net.git-fetch-with-cli=false`]: https://doc.rust-lang.org/stable/cargo/reference/config.html#netgit-fetch-with-cli
 
+# `SyncView` wrapper
+
+Rust's borrow checker helps prevent data races by requiring references to be
+either *unique* (`&mut T`) or *immutable* (`&T`). Immutable references can be
+copied any number of times, since the view of the data will always be
+consistent if it doesn't change. Mutable references, on the other hand, require
+uniqueness to ensure that only one thing can modify the data at a time.
+
+However, this becomes a problem with certain types with *interior mutability*,
+where mutation is allowed regardless of whether references are unique or not.
+Normally, this isn't a problem for single-threaded code, where only one
+reference can actually modify the data at a time, but once you start running
+code across multiple threads, you actually can modify the same data in
+different places and observe different results. So, we have the unsafe `Sync`
+trait for marking types which specifically prevent data races when accessed
+through `&T` and used across threads.
+
+Normally, using values across threads requires atomics or mutexes, but these
+all have a runtime cost, and sometimes, we can genuinely avoid this cost. For
+example, what if we just "disabled" access to the non-`Sync` fields unless we
+actually had unique access? This is exactly what `SyncView` does:
+
+```rust
+use std::sync::SyncView;
+use std::sync::mpsc::{self, Receiver};
+use std::thread;
+
+struct Inbox {
+    name: &'static str,
+    receiver: SyncView<Receiver<u32>>,
+}
+
+impl Inbox {
+    fn name(&self) -> &'static str {
+        self.name
+    }
+
+    fn recv(&mut self) -> u32 {
+        self.receiver.as_mut().recv().unwrap()
+    }
+}
+```
+
+Here, we have an `Inbox` whose name can be read by multiple threads at once,
+but whose actual messages cannot be read without a compiler-time guarantee that
+only one thread is accessing the `Inbox`. We can do this with `thread::scope`
+to ensure that all the threads which had a reference to the inbox joined before
+a new thread can actually read the messages:
+
+```rust
+let (sender, receiver) = mpsc::channel();
+let mut inbox = Inbox { name: "jobs", receiver: SyncView::new(receiver) };
+sender.send(42).unwrap();
+drop(sender);
+
+thread::scope(|scope| {
+    let reader = scope.spawn(|| inbox.name());
+    assert_eq!(inbox.name(), "jobs");
+    assert_eq!(reader.join().unwrap(), "jobs");
+});
+
+let message = thread::spawn(move || inbox.recv()).join().unwrap();
+assert_eq!(message, 42);
+println!("Shared Inbox across threads, then moved it to a worker and received 42");
+```
+
+Here, no runtime cost is required to ensure that the messages are received from
+only one thread, because the compiler proves this at compile time.
+
 ### Stabilized APIs
 
 - [`String::into_chars`](https://doc.rust-lang.org/stable/std/string/struct.String.html#method.into_chars)
