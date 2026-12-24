@@ -114,7 +114,7 @@ into problems with this new default, you can temporarily switch back via
 ### `SyncView` wrapper
 
 Rust's borrow checker helps prevent (among other things) data races by requiring references to be
-either *unique* (`&mut T`) or *shared* (`&T`). Immutable references can be
+either *unique* (`&mut T`) or *shared* (`&T`). Shared references can be
 copied any number of times, since the view of the data will always be
 consistent if it doesn't change. Mutable references, on the other hand, require
 uniqueness to ensure that only one thing can modify the data at a time.
