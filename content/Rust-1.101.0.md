@@ -121,12 +121,15 @@ uniqueness to ensure that only one thing can modify the data at a time.
 
 However, this becomes a problem with certain types with *interior mutability*,
 where mutation is allowed regardless of whether references are unique or not.
-This isn't a problem for some single-threaded code, such as code using [`Cell`](https://doc.rust-lang.org/stable/std/cell/struct.Cell.html), where, among other things, only one
-reference can actually modify the data at a time, but once you start running
-code across multiple threads, you actually can modify the same data in
-different places and observe different results. So, we have the unsafe `Sync`
-trait for marking types which specifically prevent data races or other undefined behavior when accessed
-through `&T` and used across threads.
+
+For single threaded code, [`std::cell`] provides abstractions for safe interior
+mutability. For multi threaded code, Rust requires that the [`Sync`] trait is
+implemented in order to share a value across threads. This trait is unsafe to
+implement and requires the type to guarantee it prevents data races when shared
+(`&T`) across threads.
+
+[`Sync`]: https://doc.rust-lang.org/stable/std/marker/trait.Sync.html
+[`std::cell`]: https://doc.rust-lang.org/stable/std/cell/index.html
 
 Normally, sharing interior-mutable values across threads requires atomics or mutexes, but these
 all have a runtime cost, and sometimes, we can genuinely avoid this cost. For
@@ -154,11 +157,11 @@ impl Inbox {
 }
 ```
 
-Here, we have an `Inbox` whose name can be read by multiple threads at once,
+Here, we have an `Inbox` whose name can be shared (`&Inbox`) across threads,
 but whose actual messages cannot be read without a compile-time guarantee that
-only one thread is accessing the `Inbox`. We can do this with `thread::scope`
-to ensure that all the threads which had a reference to the inbox joined before
-a new thread can actually read the messages:
+only one thread is accessing the `Inbox`. For example, with `thread::scope`
+we can guarantee all the threads which had a reference to the inbox joined
+before a new thread can actually read the messages:
 
 ```rust
 let (sender, receiver) = mpsc::channel();
