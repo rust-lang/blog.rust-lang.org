@@ -100,7 +100,7 @@ See the [documentation][`trim-paths`] for other options, debugger support, and p
 ### Cargo fetches with the `git` CLI by default
 
 When fetching git dependencies, Cargo now uses the `git` CLI if it is
-installed, and would fall back to the built-in git support if not. This means
+installed, and falls back to the built-in git support if not. This means
 fetches respect more of your git setup, such as SSH configuration and
 authentication.
 
@@ -111,24 +111,24 @@ into problems with this new default, you can temporarily switch back via
 [rust-lang/cargo#17227]: https://github.com/rust-lang/cargo/issues/17227
 [`net.git-fetch-with-cli=false`]: https://doc.rust-lang.org/stable/cargo/reference/config.html#netgit-fetch-with-cli
 
-# `SyncView` wrapper
+### `SyncView` wrapper
 
-Rust's borrow checker helps prevent data races by requiring references to be
-either *unique* (`&mut T`) or *immutable* (`&T`). Immutable references can be
+Rust's borrow checker helps prevent (among other things) data races by requiring references to be
+either *unique* (`&mut T`) or *shared* (`&T`). Immutable references can be
 copied any number of times, since the view of the data will always be
 consistent if it doesn't change. Mutable references, on the other hand, require
 uniqueness to ensure that only one thing can modify the data at a time.
 
 However, this becomes a problem with certain types with *interior mutability*,
 where mutation is allowed regardless of whether references are unique or not.
-Normally, this isn't a problem for single-threaded code, where only one
+This isn't a problem for some single-threaded code, such as code using [`Cell`](https://doc.rust-lang.org/stable/std/cell/struct.Cell.html), where, among other things, only one
 reference can actually modify the data at a time, but once you start running
 code across multiple threads, you actually can modify the same data in
 different places and observe different results. So, we have the unsafe `Sync`
-trait for marking types which specifically prevent data races when accessed
+trait for marking types which specifically prevent data races or other undefined behavior when accessed
 through `&T` and used across threads.
 
-Normally, using values across threads requires atomics or mutexes, but these
+Normally, sharing interior-mutable values across threads requires atomics or mutexes, but these
 all have a runtime cost, and sometimes, we can genuinely avoid this cost. For
 example, what if we just "disabled" access to the non-`Sync` fields unless we
 actually had unique access? This is exactly what `SyncView` does:
@@ -155,7 +155,7 @@ impl Inbox {
 ```
 
 Here, we have an `Inbox` whose name can be read by multiple threads at once,
-but whose actual messages cannot be read without a compiler-time guarantee that
+but whose actual messages cannot be read without a compile-time guarantee that
 only one thread is accessing the `Inbox`. We can do this with `thread::scope`
 to ensure that all the threads which had a reference to the inbox joined before
 a new thread can actually read the messages:
@@ -203,7 +203,7 @@ only one thread, because the compiler proves this at compile time.
 - [`From<[NonZero<T>; N]> for [T; N]`](https://doc.rust-lang.org/stable/std/convert/trait.From.html#impl-From%3C%5BNonZero%3CT%3E;+N%5D%3E-for-%5BT;+N%5D)
 - [`TryFrom<&T> for &NonZero<T>`](https://doc.rust-lang.org/stable/std/convert/trait.TryFrom.html#impl-TryFrom<%26i32>-for-%26NonZero<i32>)
 - [`TryFrom<&[T]> for &[NonZero<T>]`](https://doc.rust-lang.org/stable/std/convert/trait.TryFrom.html#impl-TryFrom%3C%26%5BT%5D%3E-for-%26%5BNonZero%3CT%3E%5D)
-- [`TryFrom<[T; N]> for [NonZero<T>; N]`](https://doc.rust-lang.org/stable/std/convert/trait.TryFrom.html#impl-TryFrom%3C%26%5BT%5D%3E-for-%26%5BNonZero%3CT%3E%5D)
+- [`TryFrom<[T; N]> for [NonZero<T>; N]`](https://doc.rust-lang.org/stable/std/convert/trait.TryFrom.html#impl-TryFrom%3C%5BT;+N%5D%3E-for-%5BNonZero%3CT%3E;+N%5D)
 - [`impl Default for NumBuffer`](https://doc.rust-lang.org/stable/std/fmt/struct.NumBuffer.html#impl-Default-for-NumBuffer%3CT%3E)
 - [`ffi::c_str::Display`](https://doc.rust-lang.org/stable/std/ffi/c_str/struct.Display.html)
 - [`ffi::CStr::display`](https://doc.rust-lang.org/stable/std/ffi/struct.CStr.html#method.display)
