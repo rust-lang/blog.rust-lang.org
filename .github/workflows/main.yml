@@ -21,7 +21,7 @@ jobs:
         with:
           persist-credentials: false
 
-      - run: rustup override set ${{ env.RUST_VERSION }}
+      - run: rustup override set ${RUST_VERSION}
       - run: rustup component add clippy
       - run: rustup component add rustfmt
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
@@ -45,7 +45,7 @@ jobs:
         with:
           persist-credentials: false
 
-      - run: rustup override set ${{ env.RUST_VERSION }}
+      - run: rustup override set ${RUST_VERSION}
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           env-vars: CARGO RUST ZOLA_VERSION
@@ -73,7 +73,7 @@ jobs:
         with:
           persist-credentials: false
 
-      - run: rustup override set ${{ env.RUST_VERSION }}
+      - run: rustup override set ${RUST_VERSION}
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
 
       - run: cargo test -p front_matter -- --include-ignored date_is_set
