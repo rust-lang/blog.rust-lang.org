@@ -52,7 +52,7 @@ jobs:
       - name: Install Zola
         # Installing in release can take >5 minutes (in case the GitHub cache is not primed).
         # We don't really need the performance, so we prefer faster compilation.
-        run: cargo install --locked --git https://github.com/getzola/zola --rev ${{ env.ZOLA_VERSION }} --debug
+        run: cargo install --locked --git https://github.com/getzola/zola --rev ${ZOLA_VERSION} --debug
 
       - run: zola build
       - run: cp CNAME ./public/
