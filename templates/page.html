@@ -14,6 +14,14 @@
 
     <div class="publish-date-author">{{<month_name num={month} />}} {{ day }}, {{ year }} &middot; {{<escape_hbs input={page.authors | join(sep=", ")} />}}
     {% if page.extra is containing(pat="team") %} on behalf of <a href="{{ page.extra.team_url | safe }}">{{ page.extra.team }}</a> {% endif %}
+    {%- set tags = page.taxonomies.tags | default(value=[]) %}
+    {%- if tags | length > 0 %}
+      <div class="post-tags">
+      {%- for tag in tags %}
+        <a class="blog-label" href="{{ get_taxonomy_url(kind="tags", name=tag) | safe }}">{{ config.extra.tag_labels[tag] or tag }}</a>
+      {%- endfor %}
+      </div>
+    {%- endif %}
     </div>
 
     <div class="post">
