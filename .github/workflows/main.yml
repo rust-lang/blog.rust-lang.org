@@ -18,8 +18,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
 
-      - run: rustup override set ${{ env.RUST_VERSION }}
+      - run: rustup override set ${RUST_VERSION}
       - run: rustup component add clippy
       - run: rustup component add rustfmt
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
@@ -32,21 +34,25 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
       - uses: crate-ci/typos@7f9d0819ca1c008ade73f4b41fa9d258d48f605b # v1.51.1
 
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
 
-      - run: rustup override set ${{ env.RUST_VERSION }}
+      - run: rustup override set ${RUST_VERSION}
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           env-vars: CARGO RUST ZOLA_VERSION
       - name: Install Zola
         # Installing in release can take >5 minutes (in case the GitHub cache is not primed).
         # We don't really need the performance, so we prefer faster compilation.
-        run: cargo install --locked --git https://github.com/getzola/zola --rev ${{ env.ZOLA_VERSION }} --debug
+        run: cargo install --locked --git https://github.com/getzola/zola --rev ${ZOLA_VERSION} --debug
 
       - run: zola build
       - run: cp CNAME ./public/
@@ -64,8 +70,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
 
-      - run: rustup override set ${{ env.RUST_VERSION }}
+      - run: rustup override set ${RUST_VERSION}
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
 
       - run: cargo test -p front_matter -- --include-ignored date_is_set
@@ -76,8 +84,8 @@ jobs:
     needs: [ pub_date, build ]
 
     permissions:
-      pages: write
-      id-token: write
+      pages: write # Required by `actions/deploy-pages` to deploy to Pages.
+      id-token: write # Required by `actions/deploy-pages` to verify the deployment originates from an appropriate source.
 
     runs-on: ubuntu-latest
     steps:
